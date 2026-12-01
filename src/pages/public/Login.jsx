@@ -11,20 +11,29 @@ function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setEntrando(true);
     setErro("");
     if (!supabase) {
-      setEntrando(false);
-      return navigate("/admin");
+      setErro("Autenticação não configurada. Defina VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY no .env do frontend.");
+      return;
     }
-    const f = new FormData(e.target);
-    const { error } = await supabase.auth.signInWithPassword({
-      email: f.get("email"),
-      password: f.get("password"),
-    });
-    setEntrando(false);
-    if (error) return setErro("E-mail ou senha inválidos.");
-    navigate("/admin");
+
+    setEntrando(true);
+    try {
+      const f = new FormData(e.target);
+      const { error } = await supabase.auth.signInWithPassword({
+        email: f.get("email"),
+        password: f.get("password"),
+      });
+      if (error) {
+        setErro("E-mail ou senha inválidos.");
+        return;
+      }
+      navigate("/admin");
+    } catch {
+      setErro("Não foi possível conectar ao serviço de autenticação. Tente novamente.");
+    } finally {
+      setEntrando(false);
+    }
   };
 
   return (
@@ -70,10 +79,15 @@ function Login() {
               className="p-4 bg-lm-ivory"
             />
           </div>
+          {!supabase && (
+            <p className="text-sm text-lm-red" role="alert">
+              Configure VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY no .env do frontend para habilitar o login.
+            </p>
+          )}
           {erro && <p className="text-sm text-lm-red">{erro}</p>}
           <button
             type="submit"
-            disabled={entrando}
+            disabled={entrando || !supabase}
             className="p-4 mt-auto bg-lm-red text-white disabled:opacity-60"
           >
             {entrando ? "Entrando..." : "Entrar"}

@@ -11,7 +11,7 @@ export function useObras() {
     listarObras({ signal: controller.signal })
       .then(setData)
       .catch((e) => {
-        if (e.name !== "AbortError") setError(e);
+        if (!controller.signal.aborted) setError(e);
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false);
@@ -32,7 +32,7 @@ export function useHistorico() {
     listarHistorico(controller.signal)
       .then(setData)
       .catch((e) => {
-        if (e.name !== "AbortError") setError(e);
+        if (!controller.signal.aborted) setError(e);
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false);
@@ -58,7 +58,7 @@ export function useObra(id) {
     buscarObra(id, controller.signal)
       .then(setData)
       .catch((e) => {
-        if (e.name !== "AbortError") setError(e);
+        if (!controller.signal.aborted) setError(e);
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false);

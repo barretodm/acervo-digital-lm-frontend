@@ -36,4 +36,4 @@ cp .env.example .env
 npm run dev
 ```
 
-A aplicação sobe em `http://localhost:5173`. Configure `VITE_API_URL` no `.env` apontando para a API do backend.
+A aplicação sobe em `http://localhost:5173`. Configure `VITE_API_URL` no `.env` apontando para a API do backend e `VITE_SUPABASE_URL` com a Project URL do Supabase. Para `VITE_SUPABASE_ANON_KEY`, use a chave publishable (ou anon legada), nunca a `service_role`/secret key.

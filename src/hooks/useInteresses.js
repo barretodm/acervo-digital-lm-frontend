@@ -11,7 +11,7 @@ export function useTodosInteresses() {
     listarTodosInteresses(controller.signal)
       .then(setData)
       .catch((e) => {
-        if (e.name !== "AbortError") setError(e);
+        if (!controller.signal.aborted) setError(e);
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false);
@@ -37,7 +37,7 @@ export function useInteresses(obraId) {
     listarInteresses(obraId, controller.signal)
       .then(setData)
       .catch((e) => {
-        if (e.name !== "AbortError") setError(e);
+        if (!controller.signal.aborted) setError(e);
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false);

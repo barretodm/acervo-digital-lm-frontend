@@ -69,10 +69,6 @@ function ListaObras() {
     navigate("/admin/cadastro");
   }
 
-  function handleEditar(obraId) {
-    alert(`editar obra ${obraId} (ainda nao implementado)`);
-  }
-
   function handleInteresses(obraId) {
     navigate(`/admin/interesses/${obraId}`);
   }
@@ -210,13 +206,6 @@ function ListaObras() {
                             </option>
                           ))}
                         </select>
-
-                        <button
-                          onClick={() => handleEditar(obra.id)}
-                          className="text-xs font-sans text-lm-warm-gray hover:text-lm-charcoal border border-lm-border px-3 py-1.5 transition-colors"
-                        >
-                          Editar
-                        </button>
 
                         {nInteresses > 0 ? (
                           <button
