@@ -150,8 +150,11 @@ function CadastroObra() {
       }
 
       navigate("/admin");
-    } catch {
-      setErro("Não foi possível cadastrar a obra. Verifique os dados e tente novamente.");
+    } catch (error) {
+      setErro(
+        error.response?.data?.error ??
+          "Não foi possível cadastrar a obra. Verifique os dados e tente novamente.",
+      );
     } finally {
       setSalvando(false);
     }
@@ -345,7 +348,7 @@ function CadastroObra() {
                     value={form.ano}
                     onChange={set("ano")}
                     className={adminInputCls}
-                    min={1900}
+                    min={1}
                     max={new Date().getFullYear()}
                   />
                 </AdminField>
